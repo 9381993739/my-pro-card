@@ -4,12 +4,13 @@ export default async (request, context) => {
   if (!contentType.includes("text/html")) return response;
 
   const url = new URL(request.url);
-  const cardId = url.searchParams.get("id") || "drsks";
+  const cardId = url.searchParams.get("id") || "";
 
   // Hardcoded new banner so it works reliably even if Firestore is slow or blocked
-  let ogImage = "https://res.cloudinary.com/ngl2vgwn/image/upload/v1798388336/gozznmmu2vqdwpsogx8s.jpg";
-  let ogTitle = "Dr. S. K. Sreekanth Dental Clinic";
-  let ogDesc = "Senior Consultant Dental Surgeon | Multidisciplinary & Cosmetic Dentistry, Chennai";
+   let ogImage = "";
+  let ogTitle = "Create Your Digital Business Card";
+  let ogDesc = "Build, customize, and share your own free digital business card in minutes.";
+
 
   try {
     const projectId = "dr-sreekanth-dental-clinic";
