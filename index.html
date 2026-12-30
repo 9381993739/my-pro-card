@@ -3,442 +3,883 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f766e" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="apple-touch-icon" href="/preview.jpg" />
-  <title>Dr. S. K. Sreekanth — Senior Consultant Dental Surgeon | Dr. S. K. Sreekanth Dental Clinic</title>
+  <title>Dr. S. K. Sreekanth — Dental Clinic</title>
+  <meta name="description" content="Senior Consultant Dental Surgeon | 31 Years of Dental Excellence (Since 1995) | Multidisciplinary & Cosmetic Dentistry | Reg No: 2908" />
+  <meta property="og:title" content="Dr. S. K. Sreekanth — Dental Clinic" />
+  <meta property="og:description" content="Senior Consultant Dental Surgeon | 31 Years of Dental Excellence (Since 1995) | Multidisciplinary & Cosmetic Dentistry | Reg No: 2908" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dr. S. K. Sreekanth — Senior Consultant Dental Surgeon | Dr. S. K. Sreekanth Dental Clinic" />
-  <meta property="og:description" content="Digital Business Card of Dr. S. K. Sreekanth, Senior Consultant Dental Surgeon, Dr. S. K. Sreekanth Dental Clinic, 123/94, Santhome High Road, Raja Annamalaipuram, Chennai 600028" />
-  <meta property="og:image" content="https://my-professional-business-card.netlify.app/preview.jpg" />
+  <meta property="og:image" id="ogImageMeta" content="https://my-professional-card.vercel.app/preview.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:url" content="https://my-professional-business-card.netlify.app/" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. S. K. Sreekanth — Senior Consultant Dental Surgeon" />
-  <meta name="twitter:description" content="Dr. S. K. Sreekanth Dental Clinic, 123/94, Santhome High Road, Raja Annamalaipuram, Chennai 600028" />
-  <meta name="twitter:image" content="https://my-professional-business-card.netlify.app/preview.jpg" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #d97706;
-      --bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --text: #0f172a;
+      --primary: #0b2545;
+      --primary-light: #134074;
+      --accent: #d4af37;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
+      --success: #0f766e;
+      --danger: #b91c1c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; display: flex; flex-direction: column; align-items: center; }
-    .container { width: 100%; max-width: 460px; }
-    .card { background: var(--card-bg); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); margin-bottom: 16px; }
-    .header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 26px 20px 22px; text-align: center; position: relative; }
-    .avatar-wrap { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 14px; }
-    .logo-img, .photo-img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.85); background: #fff; }
-    .name { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.2px; }
-    .role { font-size: 0.95rem; opacity: 0.95; margin-top: 4px; font-weight: 600; }
-    .creds { font-size: 0.82rem; opacity: 0.9; margin-top: 6px; line-height: 1.4; }
-    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 16px; background: #f8fafc; border-bottom: 1px solid var(--border); }
-    .action-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: var(--primary-dark); font-size: 0.72rem; font-weight: 600; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 4px; cursor: pointer; }
-    .details { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
-    .row { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; line-height: 1.45; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
-    .row:last-child { border-bottom: none; padding-bottom: 0; }
-    .row-icon { font-size: 1.1rem; min-width: 22px; text-align: center; }
-    .row-content a { color: var(--primary); text-decoration: none; font-weight: 600; }
-    .row-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 2px; }
-    .photos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-    .clinic-photo { width: 100%; height: 140px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); display: none; }
-    .qr-section { text-align: center; padding: 16px; border-top: 1px solid var(--border); background: #f8fafc; }
-    #qrcode { display: inline-block; padding: 10px; background: #fff; border-radius: 12px; border: 1px solid var(--border); margin-top: 8px; }
-    .toolbar { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
-    .btn { border: none; border-radius: 10px; padding: 10px 16px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    body { background: var(--bg); color: var(--text); padding: 16px; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 480px; }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(11, 37, 69, 0.12);
+      border: 1px solid var(--border);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 26px 20px 22px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    /* Logo on top (smaller), Doctor photo below (bigger) */
+    .avatars {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .avatar-box {
+      border: 3px solid var(--accent);
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+    .logo-box { width: 76px; height: 76px; }
+    .photo-box { width: 116px; height: 116px; }
+
+    /* Shape classes controlled by editor */
+    .shape-circle { border-radius: 50%; }
+    .shape-rounded { border-radius: 16px; }
+    .shape-square { border-radius: 4px; }
+    .shape-auto { border-radius: 12px; width: auto !important; height: auto !important; max-width: 220px; max-height: 150px; padding: 4px; }
+
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shape-auto img { width: auto; height: auto; max-width: 210px; max-height: 140px; object-fit: contain; }
+    .avatar-placeholder { color: var(--primary); font-weight: 700; font-size: 12px; text-align: center; padding: 6px; }
+    .hero h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.2px; margin-bottom: 6px; }
+    .hero p { font-size: 13px; opacity: 0.94; line-height: 1.45; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 14px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn:hover { background: #eef2ff; }
+
+    .info-list { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .info-item { border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+    .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 3px; }
+    .info-value { font-size: 14px; color: var(--text); line-height: 1.45; white-space: pre-line; word-break: break-word; }
+    .info-value a { color: var(--primary-light); text-decoration: none; font-weight: 600; }
+
+    .gallery-section {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .gallery-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .qr-section {
+      text-align: center;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .qr-section p { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+    .qr-section img { width: 148px; height: 148px; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 6px; }
+
+    .bottom-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 14px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; width: 100%; padding: 12px; font-size: 0.95rem; margin-top: 8px; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .hidden { display: none !important; }
-    .editor { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); margin-bottom: 20px; }
-    .editor h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-accent { background: #d4af37; color: #0b2545; }
+    .btn-success { background: var(--success); color: #fff; width: 100%; padding: 12px; font-size: 14px; }
+    .btn-sm { padding: 8px 10px; font-size: 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); cursor: pointer; font-weight: 600; }
+
+    /* Location Picker Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 69, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-box h3 {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .loc-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .loc-option small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .loc-option:hover { background: #eef2ff; }
+    .modal-close {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .editor {
+      display: none;
+      margin-top: 16px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(11, 37, 69, 0.1);
+      border: 1px solid var(--border);
+    }
+    .editor.open { display: block; }
+    .editor h2 { font-size: 17px; color: var(--primary); margin-bottom: 12px; }
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .field input, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; outline: none; }
-    .field input:focus, .field textarea:focus { border-color: var(--primary); }
-    .field small { color: var(--muted); font-size: 0.74rem; display: block; margin-top: 3px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; z-index: 999; display: none; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .field textarea { min-height: 68px; resize: vertical; }
+    .preview-box {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+      display: none;
+    }
+    .preview-box img { width: 100%; height: auto; display: block; max-height: 160px; object-fit: cover; }
+    .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .helper-text { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .toast.show { display: block; }
+    .status-pill {
+      font-size: 11px;
+      text-align: center;
+      color: var(--muted);
+      padding: 6px 0 2px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Display Card -->
-    <div class="card" id="cardView">
-      <div class="header" id="cardHeader">
-        <div class="avatar-wrap">
-          <img id="dispLogo" class="logo-img hidden" alt="Clinic Logo" />
-          <img id="dispPhoto" class="photo-img hidden" alt="Profile Photo" />
+  <div class="app">
+    <div class="card">
+      <div class="hero">
+        <div class="avatars">
+          <div class="avatar-box logo-box shape-rounded" id="logoDisplay">
+            <div class="avatar-placeholder">Clinic Logo</div>
+          </div>
+          <div class="avatar-box photo-box shape-circle" id="photoDisplay">
+            <div class="avatar-placeholder">Doctor Photo</div>
+          </div>
         </div>
-        <div class="name" id="dispName">Dr. S. K. Sreekanth</div>
-        <div class="role" id="dispRole">Senior Consultant Dental Surgeon</div>
-        <div class="creds" id="dispCreds">
-          31 Years of Dental Excellence (Since 1995)<br />
-          Multidisciplinary &amp; Cosmetic Dentistry • Reg No: 2908
-        </div>
+        <h1 id="dispName">Dr. S. K. Sreekanth</h1>
+        <p id="dispLine1">Senior Consultant Dental Surgeon</p>
+        <p id="dispLine2">31 Years of Dental Excellence (Since 1995)</p>
+        <p id="dispLine3">Multidisciplinary &amp; Cosmetic Dentistry • Reg No: 2908</p>
       </div>
 
       <div class="actions">
-        <a id="btnCall" class="action-btn" href="tel:+919381993739"><span>📞</span>Call</a>
-        <a id="btnWa" class="action-btn" href="https://wa.me/919381993739" target="_blank"><span>💬</span>WhatsApp</a>
-        <a id="btnEmail" class="action-btn" href="mailto:drsksdentalclinic@gmail.com"><span>✉️</span>Email</a>
-        <button class="action-btn" onclick="downloadVCard()"><span>👤</span>Save</button>
+        <a class="action-btn" id="btnCall" href="tel:+919381993739"><span>📞</span>Call</a>
+        <a class="action-btn" id="btnWhatsApp" href="https://wa.me/919381993739" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
+        <a class="action-btn" id="btnEmail" href="mailto:drsreek@gmail.com"><span>✉️</span>Email</a>
+        <button class="action-btn" type="button" onclick="openLocationModal()"><span>📍</span>Location</button>
       </div>
 
-      <div class="details">
-        <div class="row" id="rowPhone">
-          <div class="row-icon">📱</div>
-          <div class="row-content"><span class="row-label">Phone / WhatsApp</span><span id="dispPhone">+91 93819 93739</span></div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-label">Phone / WhatsApp</div>
+          <div class="info-value" id="dispPhone">+91 93819 93739</div>
         </div>
-        <div class="row" id="rowEmail">
-          <div class="row-icon">✉️</div>
-          <div class="row-content"><span class="row-label">Email</span><span id="dispEmail"></span></div>
+        <div class="info-item">
+          <div class="info-label">Email</div>
+          <div class="info-value"><a id="dispEmail" href="mailto:drsreek@gmail.com">drsreek@gmail.com</a></div>
         </div>
-        <div class="row" id="rowClinic1">
-          <div class="row-icon">🏥</div>
-          <div class="row-content">
-            <span class="row-label">Clinic 1 / Main Address</span>
-            <div id="dispClinicAddr"></div>
-            <div id="dispClinicTimings" style="font-size:0.82rem;color:#475569;margin-top:3px;white-space:pre-line;"></div>
-            <a id="dispMapLink" href="#" target="_blank" style="display:inline-block;margin-top:4px;">📍 View Clinic 1 on Google Maps</a>
-          </div>
+        <div class="info-item">
+          <div class="info-label">Clinic 1 / Main Address</div>
+          <div class="info-value" id="dispAddress1">123/94, Santhome High Road, Raja Annamalaipuram, Chennai 600028</div>
         </div>
-        <div class="row" id="rowClinic2" style="display:none;">
-          <div class="row-icon">🏥</div>
-          <div class="row-content">
-            <span class="row-label">Clinic 2 / Branch Address</span>
-            <div id="dispClinic2Addr"></div>
-            <div id="dispClinic2Timings" style="font-size:0.82rem;color:#475569;margin-top:3px;white-space:pre-line;"></div>
-            <a id="dispClinic2MapLink" href="#" target="_blank" style="display:inline-block;margin-top:4px;">📍 View Clinic 2 on Google Maps</a>
-          </div>
+        <div class="info-item">
+          <div class="info-label">Clinic 1 Timings</div>
+          <div class="info-value" id="dispTimings1">Mon–Sat: 9:00 AM – 9:00 PM
+Sundays: By Appointment</div>
         </div>
-        <div class="row" id="rowRes" style="display:none;">
-          <div class="row-icon">🏠</div>
-          <div class="row-content">
-            <span class="row-label">Residence Address</span>
-            <div id="dispResAddr"></div>
-          </div>
+        <div class="info-item" id="branch2Block" style="display:none;">
+          <div class="info-label">Clinic 2 / Branch Address</div>
+          <div class="info-value" id="dispAddress2"></div>
+          <div class="info-value" id="dispTimings2" style="margin-top:4px;color:var(--muted);"></div>
         </div>
-        <div class="row" id="rowResMap" style="display:none;">
-          <div class="row-icon">🗺️</div>
-          <div class="row-content">
-            <span class="row-label">Residence Location</span>
-            <a id="dispResMap" href="#" target="_blank">📍 Open Residence in Google Maps</a>
-          </div>
+        <div class="info-item" id="residenceBlock" style="display:none;">
+          <div class="info-label">Residence Address</div>
+          <div class="info-value" id="dispResAddress"></div>
         </div>
-        <div class="row" id="rowClinicPhotos" style="display:none;flex-direction:column;">
-          <span class="row-label">Clinic Photographs</span>
-          <div class="photos-grid">
-            <img id="dispClinicPhoto1" class="clinic-photo" alt="Clinic Photo 1" />
-            <img id="dispClinicPhoto2" class="clinic-photo" alt="Clinic Photo 2" />
-          </div>
+        <div class="info-item">
+          <div class="info-label">Website</div>
+          <div class="info-value"><a id="dispWebsite" href="https://drsreekanthk.page.tl" target="_blank" rel="noopener">https://drsreekanthk.page.tl</a></div>
         </div>
-        <div class="row" id="rowWeb">
-          <div class="row-icon">🌐</div>
-          <div class="row-content"><span class="row-label">Website</span><span id="dispWeb"></span></div>
-        </div>
+      </div>
+
+      <div class="gallery-section" id="clinicGallerySection" style="display:none;">
+        <div class="gallery-title">Clinic Photographs</div>
+        <div class="gallery-grid" id="clinicGalleryGrid"></div>
       </div>
 
       <div class="qr-section">
-        <div style="font-size:0.82rem;font-weight:700;color:#475569;">Scan to Save or Share Card</div>
-        <div id="qrcode"></div>
+        <p>Scan to Save or Share Card</p>
+        <img id="qrImg" alt="QR Code" src="" />
       </div>
+
+      <div class="bottom-bar">
+        <button class="btn btn-primary" type="button" onclick="toggleEditor()">✏️ Edit</button>
+        <button class="btn btn-accent" type="button" onclick="shareCard()">📤 Share</button>
+        <button class="btn btn-secondary" type="button" onclick="saveVCard()">💾 Save</button>
+      </div>
+      <div class="status-pill" id="syncStatus">Cloud Sync Ready</div>
     </div>
 
-    <div class="toolbar">
-      <button class="btn btn-primary" onclick="toggleEditor()">✏️ Edit Card</button>
-      <button class="btn btn-outline" onclick="shareCard()">🔗 Share Link</button>
-    </div>
-
-    <!-- Editor Form -->
-    <div class="editor hidden" id="editorPanel">
-      <h2>Edit Digital Business Card</h2>
-      <div class="field"><label>Doctor / Full Name</label><input id="inName" type="text" /></div>
-      <div class="field"><label>Role / Designation</label><input id="inRole" type="text" /></div>
-      <div class="field"><label>Credentials (supports new lines)</label><textarea id="inCreds" rows="2"></textarea></div>
-      <div class="row-2">
-        <div class="field"><label>Phone Number</label><input id="inPhone" type="tel" /></div>
-        <div class="field"><label>WhatsApp Number</label><input id="inWa" type="tel" /></div>
-      </div>
-      <div class="field"><label>Email ID</label><input id="inEmail" type="email" /></div>
-      <div class="field"><label>Website URL</label><input id="inWeb" type="url" placeholder="https://..." /></div>
-
-      <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;" />
-
-      <div class="field"><label>Clinic 1 / Main Address</label><textarea id="inClinicAddr" rows="3"></textarea></div>
-      <div class="field"><label>Clinic 1 Google Maps Location Link</label><input id="inLocation" type="url" placeholder="https://maps.app.goo.gl/..." /></div>
-      <div class="field"><label>Clinic 1 Timings</label><textarea id="inClinicTimings" rows="2" placeholder="Mon–Sat: 9:00 AM – 9:00 PM"></textarea></div>
-
-      <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;" />
-
-      <div class="field"><label>Clinic 2 / Branch Address (optional)</label><textarea id="inClinic2Addr" rows="3"></textarea></div>
-      <div class="field"><label>Clinic 2 Google Maps Link (optional)</label><input id="inClinic2Map" type="url" placeholder="https://maps.app.goo.gl/..." /></div>
-      <div class="field"><label>Clinic 2 Timings (optional)</label><textarea id="inClinic2Timings" rows="2" placeholder="Mon–Sat: 5:00 PM – 9:00 PM"></textarea></div>
-
-      <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;" />
-
-      <div class="field"><label>Residence Address (optional)</label><textarea id="inResAddr" rows="2"></textarea></div>
-      <div class="field"><label>Residence Google Maps Link (optional)</label><input id="inResMap" type="url" placeholder="https://maps.app.goo.gl/..." /></div>
-
-      <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;" />
+    <div class="editor" id="editorPanel">
+      <h2>Customize Your Business Card</h2>
 
       <div class="field">
-        <label>Clinic Logo (optional)</label>
-        <input type="file" accept="image/*" onchange="handleAssetUpload(event, 'logo')" />
+        <label>Short Card ID</label>
+        <input type="text" id="inCardId" placeholder="e.g. dr-sreekanth" />
       </div>
       <div class="field">
-        <label>Profile Photo (optional)</label>
-        <input type="file" accept="image/*" onchange="handleAssetUpload(event, 'photo')" />
+        <label>Full Name</label>
+        <input type="text" id="inName" />
       </div>
       <div class="field">
-        <label>Clinic Photo 1 (optional)</label>
-        <input type="file" accept="image/*" onchange="handleClinicPhotoUpload(event, 1)" />
-        <small>Auto-compressed to fit Firestore's 1 MB document limit.</small>
+        <label>Title / Credential Line 1</label>
+        <input type="text" id="inLine1" />
       </div>
       <div class="field">
-        <label>Clinic Photo 2 (optional)</label>
-        <input type="file" accept="image/*" onchange="handleClinicPhotoUpload(event, 2)" />
-        <small>Auto-compressed to fit Firestore's 1 MB document limit.</small>
+        <label>Credential Line 2</label>
+        <input type="text" id="inLine2" />
+      </div>
+      <div class="field">
+        <label>Credential Line 3</label>
+        <input type="text" id="inLine3" />
+      </div>
+      <div class="field">
+        <label>Phone / WhatsApp Number</label>
+        <input type="text" id="inPhone" />
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="inEmail" />
+      </div>
+      <div class="field">
+        <label>Website URL</label>
+        <input type="url" id="inWebsite" />
+      </div>
+      <div class="field">
+        <label>Clinic 1 Address</label>
+        <textarea id="inAddress1"></textarea>
+      </div>
+      <div class="field">
+        <label>Clinic 1 Google Maps Link</label>
+        <input type="url" id="inMap1" />
+      </div>
+      <div class="field">
+        <label>Clinic 1 Timings</label>
+        <textarea id="inTimings1"></textarea>
+      </div>
+      <div class="field">
+        <label>Clinic 2 / Branch Address (optional)</label>
+        <textarea id="inAddress2" placeholder="Door No, Street, Area, City - PIN"></textarea>
+      </div>
+      <div class="field">
+        <label>Clinic 2 Google Maps Link (optional)</label>
+        <input type="url" id="inMap2" placeholder="https://maps.app.goo.gl/..." />
+      </div>
+      <div class="field">
+        <label>Clinic 2 Timings (optional)</label>
+        <textarea id="inTimings2" placeholder="Mon–Sat: 5:00 PM – 9:00 PM"></textarea>
+      </div>
+      <div class="field">
+        <label>Residence Address (optional)</label>
+        <textarea id="inResAddress" placeholder="Door No, Street, Area, City - PIN"></textarea>
+      </div>
+      <div class="field">
+        <label>Residence Google Maps Link (optional)</label>
+        <input type="url" id="inResMap" placeholder="https://maps.app.goo.gl/..." />
       </div>
 
-      <button class="btn btn-accent" id="saveBtn" onclick="saveCard()">✅ Save &amp; Sync to Cloud</button>
+      <div class="field">
+        <label>Clinic Logo Shape</label>
+        <select id="inLogoShape">
+          <option value="rounded">Rounded Square</option>
+          <option value="circle">Circle</option>
+          <option value="square">Square</option>
+          <option value="auto">Full / Original Shape (No Crop)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Clinic Logo (auto-compressed)</label>
+        <input type="file" id="inLogoFile" accept="image/*" />
+        <div style="margin-top:6px;"><button type="button" class="btn-sm" onclick="clearImage('logoData')">Remove Logo</button></div>
+      </div>
 
-      <div class="row-2" style="margin-top:12px;">
-        <button class="btn btn-outline" onclick="exportBackup()">⬇️ Export Backup (.json)</button>
-        <label class="btn btn-outline" style="text-align:center;">
+      <div class="field">
+        <label>Doctor Photo Shape</label>
+        <select id="inPhotoShape">
+          <option value="circle">Circle</option>
+          <option value="rounded">Rounded Square</option>
+          <option value="square">Square</option>
+          <option value="auto">Full / Original Shape (No Crop)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Doctor Profile Photo (auto-compressed)</label>
+        <input type="file" id="inPhotoFile" accept="image/*" />
+        <div style="margin-top:6px;"><button type="button" class="btn-sm" onclick="clearImage('photoData')">Remove Photo</button></div>
+      </div>
+
+      <div class="field">
+        <label>Clinic Photograph 1 (optional, auto-compressed)</label>
+        <input type="file" id="inClinicPhoto1File" accept="image/*" />
+        <div class="preview-box" id="clinicPhoto1PreviewBox">
+          <img id="clinicPhoto1PreviewImg" alt="Clinic Photo 1" src="" />
+        </div>
+        <div style="margin-top:6px;"><button type="button" class="btn-sm" onclick="clearImage('clinicPhoto1Data')">Remove Clinic Photo 1</button></div>
+      </div>
+      <div class="field">
+        <label>Clinic Photograph 2 (optional, auto-compressed)</label>
+        <input type="file" id="inClinicPhoto2File" accept="image/*" />
+        <div class="preview-box" id="clinicPhoto2PreviewBox">
+          <img id="clinicPhoto2PreviewImg" alt="Clinic Photo 2" src="" />
+        </div>
+        <div style="margin-top:6px;"><button type="button" class="btn-sm" onclick="clearImage('clinicPhoto2Data')">Remove Clinic Photo 2</button></div>
+      </div>
+
+      <div class="field">
+        <label>WhatsApp / Social Preview Banner (Optional, 1200×630)</label>
+        <input type="file" id="inOgBannerFile" accept="image/*" />
+        <div class="preview-box" id="ogBannerPreviewBox">
+          <img id="ogBannerPreviewImg" alt="WhatsApp Preview Banner" src="" />
+        </div>
+        <div style="margin-top:6px;"><button type="button" class="btn-sm" onclick="clearImage('ogBannerData')">Remove Preview Banner</button></div>
+        <div class="helper-text">For WhatsApp rich previews to appear automatically on shared links, upload a 1200×630 image named <strong>preview.jpg</strong> to your GitHub repo root (next to <code>index.html</code>).</div>
+      </div>
+
+      <button type="button" class="btn btn-success" id="saveBtn" onclick="saveCard()">✅ Save &amp; Sync to Cloud</button>
+
+      <div class="backup-row">
+        <button type="button" class="btn-sm" onclick="exportBackup()">⬇️ Export Backup (.json)</button>
+        <label class="btn-sm" style="text-align:center;">
           ⬆️ Import Backup
-          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          <input type="file" accept="application/json" style="display:none;" onchange="importBackup(event)" />
         </label>
       </div>
     </div>
   </div>
 
+  <!-- Location Picker Popup -->
+  <div class="modal-backdrop" id="locationModal" onclick="if(event.target===this) closeLocationModal()">
+    <div class="modal-box">
+      <h3>Select Location to Open in Maps</h3>
+      <div id="locationOptions"></div>
+      <button type="button" class="modal-close" onclick="closeLocationModal()">Close</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
+  <!-- Firebase v8 Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
   <script>
-    // Replace these values with your exact Firebase Web App config from:
-    // Firebase Console -> Project Settings -> Your apps (My-Dental-Business-Card)
     const firebaseConfig = {
-      apiKey: "REPLACE_WITH_YOUR_API_KEY",
+      apiKey: "AIzaSyDUX1SiIWo7_X1PCcDQ7oVyfX_myCF6ws8",
       authDomain: "dr-sreekanth-dental-clinic.firebaseapp.com",
       projectId: "dr-sreekanth-dental-clinic",
       storageBucket: "dr-sreekanth-dental-clinic.firebasestorage.app",
-      messagingSenderId: "REPLACE_WITH_YOUR_SENDER_ID",
-      appId: "REPLACE_WITH_YOUR_APP_ID"
+      messagingSenderId: "151035902747",
+      appId: "1:151035902747:web:ad6685993fc10fd21071be"
     };
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+    let db = null;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+    } catch (e) {
+      console.error("Firebase init error:", e);
+    }
 
-    const params = new URLSearchParams(window.location.search);
-    const cardId = params.get("id") || "card-my61zgmc";
+    const STORAGE_KEY = "my_personal_digital_card_v2";
+    const COLLECTION = "cards";
 
-    let cardData = {
-      cardId,
+    const DEFAULT_CARD = {
+      cardId: "dr-sreekanth",
       name: "Dr. S. K. Sreekanth",
-      role: "Senior Consultant Dental Surgeon",
-      creds: "31 Years of Dental Excellence (Since 1995)\nMultidisciplinary & Cosmetic Dentistry • Reg No: 2908",
+      line1: "Senior Consultant Dental Surgeon",
+      line2: "31 Years of Dental Excellence (Since 1995)",
+      line3: "Multidisciplinary & Cosmetic Dentistry • Reg No: 2908",
       phone: "+91 93819 93739",
-      whatsapp: "+91 93819 93739",
-      email: "drsksdentalclinic@gmail.com",
+      email: "drsreek@gmail.com",
       website: "https://drsreekanthk.page.tl",
-      clinicAddr: "123/94, Santhome High Road, Raja Annamalaipuram, Chennai - 600028",
-      location: "https://maps.app.goo.gl/pAyLkAvD61dyGFyT8",
-      clinicTimings: "Mon–Sat: 9:00 AM – 9:00 PM\nSun: By Appointment",
-      clinic2Addr: "",
-      clinic2Map: "",
-      clinic2Timings: "",
-      resAddr: "",
+      address1: "123/94, Santhome High Road, Raja Annamalaipuram, Chennai 600028",
+      map1: "https://maps.app.goo.gl/pAyLkAvD61dyGFyT8",
+      timings1: "Mon–Sat: 9:00 AM – 9:00 PM\nSundays: By Appointment",
+      address2: "",
+      map2: "",
+      timings2: "",
+      resAddress: "",
       resMap: "",
-      logo: "",
-      photo: "",
-      clinicPhoto1: "",
-      clinicPhoto2: "",
-      color: "#0f766e"
+      logoShape: "rounded",
+      photoShape: "circle",
+      logoData: "",
+      photoData: "",
+      clinicPhoto1Data: "",
+      clinicPhoto2Data: "",
+      ogBannerData: ""
     };
+
+    let cardData = { ...DEFAULT_CARD };
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => (t.style.display = "none"), 3000);
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function getActiveCardId() {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get("id") || cardData.cardId || "dr-sreekanth").trim().toLowerCase().replace(/[^a-z0-9-_]/g, "");
     }
 
     function getShareUrl() {
-      return `${window.location.origin}/?id=${encodeURIComponent(cardId)}`;
+      return window.location.href.split("?")[0] + "?id=" + encodeURIComponent(getActiveCardId());
+    }
+
+    function cleanDigits(phone) {
+      return (phone || "").replace(/[^0-9]/g, "");
+    }
+
+    function shareCard() {
+      const url = getShareUrl();
+      const title = cardData.name || "Digital Business Card";
+      const text = `${cardData.name || ""}\n${cardData.line1 || ""}\n${cardData.phone || ""}\n`;
+      if (navigator.share) {
+        navigator.share({ title, text, url }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("Card link copied! Paste in WhatsApp."));
+      } else {
+        prompt("Copy this link to share:", url);
+      }
+    }
+
+    function openLocationModal() {
+      const list = document.getElementById("locationOptions");
+      list.innerHTML = "";
+      const options = [];
+      if (cardData.map1 && cardData.map1.trim()) {
+        options.push({ title: "🏥 Clinic 1 (Main)", sub: cardData.address1 || "Open in Google Maps", url: cardData.map1 });
+      }
+      if (cardData.map2 && cardData.map2.trim()) {
+        options.push({ title: "🏥 Clinic 2 (Branch)", sub: cardData.address2 || "Open in Google Maps", url: cardData.map2 });
+      }
+      if (cardData.resMap && cardData.resMap.trim()) {
+        options.push({ title: "🏠 Residence", sub: cardData.resAddress || "Open in Google Maps", url: cardData.resMap });
+      }
+
+      if (options.length === 0) {
+        list.innerHTML = `<p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:10px;">No map links saved yet. Add them in Edit Card.</p>`;
+      } else {
+        options.forEach((opt) => {
+          const a = document.createElement("a");
+          a.className = "loc-option";
+          a.href = opt.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.innerHTML = `${opt.title}<small>${opt.sub.replace(/\n/g, ", ")}</small>`;
+          a.onclick = () => closeLocationModal();
+          list.appendChild(a);
+        });
+      }
+      document.getElementById("locationModal").classList.add("open");
+    }
+
+    function closeLocationModal() {
+      document.getElementById("locationModal").classList.remove("open");
+    }
+
+    function setPreview(boxId, imgId, data) {
+      const box = document.getElementById(boxId);
+      const img = document.getElementById(imgId);
+      if (data) {
+        box.style.display = "block";
+        img.src = data;
+      } else {
+        box.style.display = "none";
+        img.src = "";
+      }
+    }
+
+    function applyShape(el, baseClass, shape) {
+      const valid = ["circle", "rounded", "square", "auto"];
+      const s = valid.includes(shape) ? shape : "circle";
+      el.className = `avatar-box ${baseClass} shape-${s}`;
     }
 
     function renderCard() {
       document.getElementById("dispName").textContent = cardData.name || "";
-      document.getElementById("dispRole").textContent = cardData.role || "";
-      document.getElementById("dispCreds").innerHTML = (cardData.creds || "").replace(/\n/g, "<br/>");
+      document.getElementById("dispLine1").textContent = cardData.line1 || "";
+      document.getElementById("dispLine2").textContent = cardData.line2 || "";
+      document.getElementById("dispLine3").textContent = cardData.line3 || "";
       document.getElementById("dispPhone").textContent = cardData.phone || "";
-      const digits = (cardData.phone || "").replace(/[^0-9+]/g, "");
-      const waDigits = (cardData.whatsapp || cardData.phone || "").replace(/[^0-9]/g, "");
-      document.getElementById("btnCall").href = `tel:${digits}`;
-      document.getElementById("btnWa").href = `https://wa.me/${waDigits}`;
-      document.getElementById("btnEmail").href = `mailto:${cardData.email || ""}`;
+      document.getElementById("dispEmail").textContent = cardData.email || "";
+      document.getElementById("dispEmail").href = "mailto:" + (cardData.email || "");
+      document.getElementById("dispAddress1").textContent = cardData.address1 || "";
+      document.getElementById("dispTimings1").textContent = cardData.timings1 || "";
 
-      toggleRow("rowEmail", "dispEmail", cardData.email, cardData.email ? `<a href="mailto:${cardData.email}">${cardData.email}</a>` : "");
-      toggleRow("rowWeb", "dispWeb", cardData.website, cardData.website ? `<a href="${cardData.website}" target="_blank">${cardData.website}</a>` : "");
+      const site = cardData.website || "";
+      document.getElementById("dispWebsite").textContent = site;
+      document.getElementById("dispWebsite").href = site.startsWith("http") ? site : "https://" + site;
 
-      document.getElementById("dispClinicAddr").textContent = cardData.clinicAddr || "";
-      document.getElementById("dispClinicTimings").textContent = cardData.clinicTimings || "";
-      const mapLink = document.getElementById("dispMapLink");
-      if (cardData.location) { mapLink.style.display = "inline-block"; mapLink.href = cardData.location; }
-      else { mapLink.style.display = "none"; }
+      const digits = cleanDigits(cardData.phone);
+      document.getElementById("btnCall").href = "tel:" + (cardData.phone || "");
+      document.getElementById("btnWhatsApp").href = "https://wa.me/" + (digits || "919381993739");
+      document.getElementById("btnEmail").href = "mailto:" + (cardData.email || "");
 
-      const c2Row = document.getElementById("rowClinic2");
-      if (cardData.clinic2Addr || cardData.clinic2Map || cardData.clinic2Timings) {
-        c2Row.style.display = "flex";
-        document.getElementById("dispClinic2Addr").textContent = cardData.clinic2Addr || "";
-        document.getElementById("dispClinic2Timings").textContent = cardData.clinic2Timings || "";
-        const c2Map = document.getElementById("dispClinic2MapLink");
-        if (cardData.clinic2Map) { c2Map.style.display = "inline-block"; c2Map.href = cardData.clinic2Map; }
-        else { c2Map.style.display = "none"; }
+      const branch2Block = document.getElementById("branch2Block");
+      if (cardData.address2 && cardData.address2.trim()) {
+        branch2Block.style.display = "block";
+        document.getElementById("dispAddress2").textContent = cardData.address2;
+        document.getElementById("dispTimings2").textContent = cardData.timings2 || "";
       } else {
-        c2Row.style.display = "none";
+        branch2Block.style.display = "none";
       }
 
-      const resRow = document.getElementById("rowRes");
-      if (cardData.resAddr) {
-        resRow.style.display = "flex";
-        document.getElementById("dispResAddr").textContent = cardData.resAddr;
+      const resBlock = document.getElementById("residenceBlock");
+      if (cardData.resAddress && cardData.resAddress.trim()) {
+        resBlock.style.display = "block";
+        document.getElementById("dispResAddress").textContent = cardData.resAddress;
       } else {
-        resRow.style.display = "none";
+        resBlock.style.display = "none";
       }
 
-      const resMapRow = document.getElementById("rowResMap");
-      const resMapLink = document.getElementById("dispResMap");
-      if (cardData.resMap) {
-        resMapRow.style.display = "flex";
-        resMapLink.href = cardData.resMap;
+      const logoEl = document.getElementById("logoDisplay");
+      applyShape(logoEl, "logo-box", cardData.logoShape || "rounded");
+      logoEl.innerHTML = cardData.logoData
+        ? `<img src="${cardData.logoData}" alt="Clinic Logo" />`
+        : `<div class="avatar-placeholder">Clinic Logo</div>`;
+
+      const photoEl = document.getElementById("photoDisplay");
+      applyShape(photoEl, "photo-box", cardData.photoShape || "circle");
+      photoEl.innerHTML = cardData.photoData
+        ? `<img src="${cardData.photoData}" alt="Doctor Photo" />`
+        : `<div class="avatar-placeholder">Doctor Photo</div>`;
+
+      const gallerySec = document.getElementById("clinicGallerySection");
+      const galleryGrid = document.getElementById("clinicGalleryGrid");
+      galleryGrid.innerHTML = "";
+      if (cardData.clinicPhoto1Data || cardData.clinicPhoto2Data) {
+        gallerySec.style.display = "block";
+        if (cardData.clinicPhoto1Data) {
+          galleryGrid.innerHTML += `<img src="${cardData.clinicPhoto1Data}" alt="Clinic Photograph 1" />`;
+        }
+        if (cardData.clinicPhoto2Data) {
+          galleryGrid.innerHTML += `<img src="${cardData.clinicPhoto2Data}" alt="Clinic Photograph 2" />`;
+        }
       } else {
-        resMapRow.style.display = "none";
+        gallerySec.style.display = "none";
       }
 
-      const logoEl = document.getElementById("dispLogo");
-      if (cardData.logo) { logoEl.src = cardData.logo; logoEl.classList.remove("hidden"); } else { logoEl.classList.add("hidden"); }
-      const photoEl = document.getElementById("dispPhoto");
-      if (cardData.photo) { photoEl.src = cardData.photo; photoEl.classList.remove("hidden"); } else { photoEl.classList.add("hidden"); }
+      setPreview("clinicPhoto1PreviewBox", "clinicPhoto1PreviewImg", cardData.clinicPhoto1Data);
+      setPreview("clinicPhoto2PreviewBox", "clinicPhoto2PreviewImg", cardData.clinicPhoto2Data);
+      setPreview("ogBannerPreviewBox", "ogBannerPreviewImg", cardData.ogBannerData);
 
-      // Clinic Photos
-      const p1 = document.getElementById("dispClinicPhoto1");
-      const p2 = document.getElementById("dispClinicPhoto2");
-      const photoWrap = document.getElementById("rowClinicPhotos");
-      p1.style.display = cardData.clinicPhoto1 ? "block" : "none";
-      p2.style.display = cardData.clinicPhoto2 ? "block" : "none";
-      if (cardData.clinicPhoto1) p1.src = cardData.clinicPhoto1;
-      if (cardData.clinicPhoto2) p2.src = cardData.clinicPhoto2;
-      photoWrap.style.display = (cardData.clinicPhoto1 || cardData.clinicPhoto2) ? "flex" : "none";
-
-      const qrBox = document.getElementById("qrcode");
-      qrBox.innerHTML = "";
-      new QRCode(qrBox, { text: getShareUrl(), width: 140, height: 140, colorDark: "#0f172a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
-    }
-
-    function toggleRow(rowId, valId, rawVal, htmlVal) {
-      const row = document.getElementById(rowId), val = document.getElementById(valId);
-      if (rawVal) { row.classList.remove("hidden"); if (htmlVal) val.innerHTML = htmlVal; else val.textContent = rawVal; }
-      else { row.classList.add("hidden"); }
+      const shareUrl = getShareUrl();
+      document.getElementById("qrImg").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(shareUrl);
     }
 
     function populateEditor() {
+      document.getElementById("inCardId").value = cardData.cardId || "dr-sreekanth";
       document.getElementById("inName").value = cardData.name || "";
-      document.getElementById("inRole").value = cardData.role || "";
-      document.getElementById("inCreds").value = cardData.creds || "";
+      document.getElementById("inLine1").value = cardData.line1 || "";
+      document.getElementById("inLine2").value = cardData.line2 || "";
+      document.getElementById("inLine3").value = cardData.line3 || "";
       document.getElementById("inPhone").value = cardData.phone || "";
-      document.getElementById("inWa").value = cardData.whatsapp || "";
       document.getElementById("inEmail").value = cardData.email || "";
-      document.getElementById("inWeb").value = cardData.website || "";
-      document.getElementById("inClinicAddr").value = cardData.clinicAddr || "";
-      document.getElementById("inLocation").value = cardData.location || "";
-      document.getElementById("inClinicTimings").value = cardData.clinicTimings || "";
-      document.getElementById("inClinic2Addr").value = cardData.clinic2Addr || "";
-      document.getElementById("inClinic2Map").value = cardData.clinic2Map || "";
-      document.getElementById("inClinic2Timings").value = cardData.clinic2Timings || "";
-      document.getElementById("inResAddr").value = cardData.resAddr || "";
+      document.getElementById("inWebsite").value = cardData.website || "";
+      document.getElementById("inAddress1").value = cardData.address1 || "";
+      document.getElementById("inMap1").value = cardData.map1 || "";
+      document.getElementById("inTimings1").value = cardData.timings1 || "";
+      document.getElementById("inAddress2").value = cardData.address2 || "";
+      document.getElementById("inMap2").value = cardData.map2 || "";
+      document.getElementById("inTimings2").value = cardData.timings2 || "";
+      document.getElementById("inResAddress").value = cardData.resAddress || "";
       document.getElementById("inResMap").value = cardData.resMap || "";
+      document.getElementById("inLogoShape").value = cardData.logoShape || "rounded";
+      document.getElementById("inPhotoShape").value = cardData.photoShape || "circle";
     }
 
     function toggleEditor() {
-      document.getElementById("editorPanel").classList.toggle("hidden");
-      populateEditor();
+      const panel = document.getElementById("editorPanel");
+      const opening = !panel.classList.contains("open");
+      if (opening) {
+        populateEditor();
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        panel.classList.remove("open");
+      }
     }
 
-    function compressImageToDataUrl(file, maxSize, quality, callback) {
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          const canvas = document.createElement("canvas");
-          let w = img.width, h = img.height;
-          if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
-          else if (h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", quality));
+    function compressImage(file, maxSize, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image."));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > height && width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function handleAssetUpload(event, field) {
-      const file = event.target.files[0];
-      if (!file) return;
-      compressImageToDataUrl(file, 260, 0.65, (dataUrl) => {
-        cardData[field] = dataUrl;
-        showToast(`${field} ready — tap Save & Sync`);
+        reader.readAsDataURL(file);
       });
     }
 
-    function handleClinicPhotoUpload(event, slot) {
-      const file = event.target.files[0];
-      if (!file) return;
-      compressImageToDataUrl(file, 320, 0.5, (dataUrl) => {
-        if (slot === 1) cardData.clinicPhoto1 = dataUrl;
-        if (slot === 2) cardData.clinicPhoto2 = dataUrl;
-        showToast(`Clinic Photo ${slot} ready — tap Save & Sync`);
+    function clearImage(key) {
+      cardData[key] = "";
+      renderCard();
+      showToast("Image removed. Tap Save & Sync to Cloud.");
+    }
+
+    function bindImageUpload(inputId, dataKey, maxSize, quality, toastMsg) {
+      document.getElementById(inputId).addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          cardData[dataKey] = await compressImage(file, maxSize, quality);
+          renderCard();
+          showToast(toastMsg);
+        } catch (err) {
+          alert("Image error: " + err.message);
+        }
       });
+    }
+
+    bindImageUpload("inLogoFile", "logoData", 320, 0.72, "Logo ready!");
+    bindImageUpload("inPhotoFile", "photoData", 320, 0.72, "Photo ready!");
+    bindImageUpload("inClinicPhoto1File", "clinicPhoto1Data", 520, 0.66, "Clinic Photo 1 ready!");
+    bindImageUpload("inClinicPhoto2File", "clinicPhoto2Data", 520, 0.66, "Clinic Photo 2 ready!");
+    bindImageUpload("inOgBannerFile", "ogBannerData", 720, 0.65, "Preview banner ready!");
+
+    function sanitizeForFirestore(obj) {
+      const clean = {};
+      Object.keys(obj).forEach((k) => {
+        clean[k] = obj[k] === undefined || obj[k] === null ? "" : String(obj[k]);
+      });
+      return clean;
     }
 
     async function saveCard() {
-      cardData.cardId = cardId;
-      cardData.name = document.getElementById("inName").value.trim();
-      cardData.role = document.getElementById("inRole").value.trim();
-      cardData.creds = document.getElementById("inCreds").value.trim();
-      cardData.phone = document.getElementById("inPhone").value.trim();
-      cardData.whatsapp = document.getElementById("inWa").value.trim();
-      cardData.email = document.getElementById("inEmail").value.trim();
-      cardData.website = document.getElementById("inWeb").value.trim();
-      cardData.clinicAddr = document.getElementById("inClinicAddr").value.trim();
-      cardData.location = document.getElementById("inLocation").value.trim();
-      cardData.clinicTimings = document.getElementById("inClinicTimings").value.trim();
-      cardData.clinic2Addr = document.getElementById("inClinic2Addr").value.trim();
-      cardData.clinic2Map = document.getElementById("inClinic2Map").value.trim();
-      cardData.clinic2Timings = document.getElementById("inClinic2Timings").value.trim();
-      cardData.resAddr = document.getElementById("inResAddr").value.trim();
-      cardData.resMap = document.getElementById("inResMap").value.trim();
-
       const btn = document.getElementById("saveBtn");
       btn.disabled = true;
       btn.textContent = "Saving...";
+
+      const idRaw = document.getElementById("inCardId").value.trim() || "dr-sreekanth";
+      const docId = idRaw.toLowerCase().replace(/[^a-z0-9-_]/g, "") || "dr-sreekanth";
+
+      cardData = sanitizeForFirestore({
+        cardId: docId,
+        name: document.getElementById("inName").value.trim(),
+        line1: document.getElementById("inLine1").value.trim(),
+        line2: document.getElementById("inLine2").value.trim(),
+        line3: document.getElementById("inLine3").value.trim(),
+        phone: document.getElementById("inPhone").value.trim(),
+        email: document.getElementById("inEmail").value.trim(),
+        website: document.getElementById("inWebsite").value.trim(),
+        address1: document.getElementById("inAddress1").value.trim(),
+        map1: document.getElementById("inMap1").value.trim(),
+        timings1: document.getElementById("inTimings1").value.trim(),
+        address2: document.getElementById("inAddress2").value.trim(),
+        map2: document.getElementById("inMap2").value.trim(),
+        timings2: document.getElementById("inTimings2").value.trim(),
+        resAddress: document.getElementById("inResAddress").value.trim(),
+        resMap: document.getElementById("inResMap").value.trim(),
+        logoShape: document.getElementById("inLogoShape").value,
+        photoShape: document.getElementById("inPhotoShape").value,
+        logoData: cardData.logoData || "",
+        photoData: cardData.photoData || "",
+        clinicPhoto1Data: cardData.clinicPhoto1Data || "",
+        clinicPhoto2Data: cardData.clinicPhoto2Data || "",
+        ogBannerData: cardData.ogBannerData || ""
+      });
+
       try {
-        await db.collection("cards").doc(cardId).set(cardData, { merge: true });
-        renderCard();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cardData));
+      } catch (e) {}
+
+      renderCard();
+
+      if (!db) {
+        btn.disabled = false;
+        btn.textContent = "✅ Save & Sync to Cloud";
+        alert("Firestore is not initialized. Saved locally only.");
+        return;
+      }
+
+      try {
+        const approxBytes = new Blob([JSON.stringify(cardData)]).size;
+        if (approxBytes > 950000) {
+          throw new Error("Card data is too large (" + Math.round(approxBytes / 1024) + " KB). Remove or replace a large image.");
+        }
+        await db.collection(COLLECTION).doc(docId).set({
+          ...cardData,
+          updatedAt: new Date().toISOString()
+        });
+        document.getElementById("syncStatus").textContent = "Synced to Cloud ✅";
         showToast("Saved & synced to cloud!");
       } catch (err) {
+        console.error("Save error:", err);
+        document.getElementById("syncStatus").textContent = "Sync failed";
         alert("Firestore Error: " + (err.code || "") + " - " + (err.message || err));
       } finally {
         btn.disabled = false;
@@ -446,11 +887,30 @@
       }
     }
 
+    function saveVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:" + (cardData.name || ""),
+        "TITLE:" + (cardData.line1 || ""),
+        "TEL;TYPE=CELL:" + (cardData.phone || ""),
+        "EMAIL:" + (cardData.email || ""),
+        "URL:" + (cardData.website || ""),
+        "ADR;TYPE=WORK:;;" + (cardData.address1 || "").replace(/\n/g, ", "),
+        "END:VCARD"
+      ].join("\n");
+      const blob = new Blob([vcard], { type: "text/vcard" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = (cardData.cardId || "contact") + ".vcf";
+      a.click();
+    }
+
     function exportBackup() {
       const blob = new Blob([JSON.stringify(cardData, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `${cardId}-backup.json`;
+      a.download = (cardData.cardId || "card") + "-backup.json";
       a.click();
     }
 
@@ -460,60 +920,44 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          cardData = Object.assign({}, cardData, JSON.parse(e.target.result));
+          const parsed = JSON.parse(e.target.result);
+          cardData = { ...DEFAULT_CARD, ...parsed };
           populateEditor();
           renderCard();
-          showToast("Backup loaded — tap Save & Sync");
+          showToast("Backup loaded! Tap Save & Sync to Cloud.");
         } catch (err) {
-          alert("Invalid backup JSON file.");
+          alert("Invalid JSON backup file.");
         }
       };
       reader.readAsText(file);
     }
 
-    function downloadVCard() {
-      const vcard = [
-        "BEGIN:VCARD",
-        "VERSION:3.0",
-        `FN:${cardData.name}`,
-        `TITLE:${cardData.role}`,
-        `TEL;TYPE=CELL:${cardData.phone}`,
-        `EMAIL:${cardData.email}`,
-        `URL:${cardData.website}`,
-        `ADR;TYPE=WORK:;;${(cardData.clinicAddr || "").replace(/\n/g, " ")};;;;`,
-        "END:VCARD"
-      ].join("\n");
-      const blob = new Blob([vcard], { type: "text/vcard" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${(cardData.name || "contact").replace(/\s+/g, "_")}.vcf`;
-      a.click();
-    }
-
-    async function shareCard() {
-      const url = getShareUrl();
-      if (navigator.share) {
-        try { await navigator.share({ title: cardData.name, url }); } catch (e) {}
-      } else {
-        await navigator.clipboard.writeText(url);
-        showToast("Link copied to clipboard!");
-      }
-    }
-
-    async function loadCard() {
+    async function init() {
       try {
-        const doc = await db.collection("cards").doc(cardId).get();
-        if (doc.exists) {
-          cardData = Object.assign({}, cardData, doc.data());
-        }
-      } catch (err) {
-        console.error("Load error:", err);
-      }
+        const local = localStorage.getItem(STORAGE_KEY);
+        if (local) cardData = { ...DEFAULT_CARD, ...JSON.parse(local) };
+      } catch (e) {}
       renderCard();
-      populateEditor();
+
+      if (db) {
+        try {
+          const docId = getActiveCardId();
+          const snap = await db.collection(COLLECTION).doc(docId).get();
+          if (snap.exists) {
+            cardData = { ...DEFAULT_CARD, ...snap.data() };
+            renderCard();
+            document.getElementById("syncStatus").textContent = "Loaded from Cloud ✅";
+          } else {
+            document.getElementById("syncStatus").textContent = "Ready to save new card";
+          }
+        } catch (err) {
+          console.error("Load error:", err);
+          document.getElementById("syncStatus").textContent = "Offline / Local copy";
+        }
+      }
     }
 
-    loadCard();
+    init();
   </script>
 </body>
 </html>
