@@ -6,8 +6,8 @@ export default async function handler(req, res) {
 
   const origin = `https://${req.headers.host}`;
   let title = "Dr. S. K. Sreekanth — Dental Clinic";
-  let description = "Senior Consultant Dental Surgeon | 31 Years of Dental Excellence (Since 1995) | Multidisciplinary & Cosmetic Dentistry | Reg No: 2908";
-  let imageUrl = `${origin}/api/og-image?id=${encodeURIComponent(cardId)}`;
+  let description = "Senior Consultant Dental Surgeon | 31 Years of Dental Excellence (Since 1995)";
+  let imageUrl = `${origin}/api/og-image?id=${encodeURIComponent(cardId)}&v=${Date.now()}`;
 
   try {
     // 1. Fetch this specific doctor's card from Firestore
@@ -19,23 +19,41 @@ export default async function handler(req, res) {
       if (f.name && f.name.stringValue) title = f.name.stringValue;
       const lines = [f.line1?.stringValue, f.line2?.stringValue, f.line3?.stringValue].filter(Boolean);
       if (lines.length > 0) description = lines.join(" | ");
-      // Add updatedAt timestamp so WhatsApp always fetches the newest image
       const ver = f.updatedAt?.stringValue ? encodeURIComponent(f.updatedAt.stringValue) : Date.now();
       imageUrl = `${origin}/api/og-image?id=${encodeURIComponent(cardId)}&v=${ver}`;
     }
 
-    // 2. Fetch the normal index.html and replace the static meta tags
+    // 2. Fetch index.html
     const htmlRes = await fetch(`${origin}/index.html`, { cache: "no-store" });
     let html = await htmlRes.text();
 
     const safeTitle = title.replace(/"/g, "&quot;");
     const safeDesc = description.replace(/"/g, "&quot;");
+    const pageUrl = `${origin}/?id=${encodeURIComponent(cardId)}`;
 
-    html = html.replace(/<title>.*?<\/title>/i, `<title>${safeTitle}</title>`);
-    html = html.replace(/<meta property="og:title" content=".*?"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`);
-    html = html.replace(/<meta property="og:description" content=".*?"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`);
-    html = html.replace(/<meta property="og:image" content=".*?"\s*\/?>/i, `<meta property="og:image" content="${imageUrl}" />`);
-    html = html.replace(/<meta property="og:url" content=".*?"\s*\/?>/i, `<meta property="og:url" content="${origin}/?id=${encodeURIComponent(cardId)}" />`);
+    // 3. Remove ALL old title / OG / Twitter image tags regardless of attribute order or quotes
+    html = html.replace(/<title>[\s\S]*?<\/title>/gi, "");
+    html = html.replace(/<meta[^>]+property=["']og:(?:title|description|image|image:secure_url|image:type|image:width|image:height|url)["'][^>]*>/gi, "");
+    html = html.replace(/<meta[^>]+name=["']twitter:(?:title|description|image|card)["'][^>]*>/gi, "");
+
+    // 4. Inject fresh tags right before </head>
+    const freshMeta = `
+  <title>${safeTitle}</title>
+  <meta property="og:title" content="${safeTitle}" />
+  <meta property="og:description" content="${safeDesc}" />
+  <meta property="og:image" content="${imageUrl}" />
+  <meta property="og:image:secure_url" content="${imageUrl}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="${pageUrl}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${safeTitle}" />
+  <meta name="twitter:description" content="${safeDesc}" />
+  <meta name="twitter:image" content="${imageUrl}" />
+</head>`;
+
+    html = html.replace(/<\/head>/i, freshMeta);
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
