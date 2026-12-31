@@ -5,12 +5,11 @@ export default async function handler(req, res) {
   const cardId = rawId.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "") || "dr-sreekanth";
 
   const origin = `https://${req.headers.host}`;
-  let title = "Dr. S. K. Sreekanth — Dental Clinic";
-  let description = "Senior Consultant Dental Surgeon | 31 Years of Dental Excellence (Since 1995)";
+  let title = "Digital Business Card";
+  let description = "";
   let imageUrl = `${origin}/api/og-image?id=${encodeURIComponent(cardId)}&v=${Date.now()}`;
 
   try {
-    // 1. Fetch this specific doctor's card from Firestore
     const firestoreUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${collection}/${encodeURIComponent(cardId)}`;
     const fsRes = await fetch(firestoreUrl, { cache: "no-store" });
     if (fsRes.ok) {
@@ -23,7 +22,6 @@ export default async function handler(req, res) {
       imageUrl = `${origin}/api/og-image?id=${encodeURIComponent(cardId)}&v=${ver}`;
     }
 
-    // 2. Fetch index.html
     const htmlRes = await fetch(`${origin}/index.html`, { cache: "no-store" });
     let html = await htmlRes.text();
 
@@ -31,12 +29,9 @@ export default async function handler(req, res) {
     const safeDesc = description.replace(/"/g, "&quot;");
     const pageUrl = `${origin}/?id=${encodeURIComponent(cardId)}`;
 
-    // 3. Remove ALL old title / OG / Twitter image tags regardless of attribute order or quotes
     html = html.replace(/<title>[\s\S]*?<\/title>/gi, "");
-    html = html.replace(/<meta[^>]+property=["']og:(?:title|description|image|image:secure_url|image:type|image:width|image:height|url)["'][^>]*>/gi, "");
-    html = html.replace(/<meta[^>]+name=["']twitter:(?:title|description|image|card)["'][^>]*>/gi, "");
+    html = html.replace(/<meta[^>]+(?:property=["']og:|name=["']twitter:)[^>]*>/gi, "");
 
-    // 4. Inject fresh tags right before </head>
     const freshMeta = `
   <title>${safeTitle}</title>
   <meta property="og:title" content="${safeTitle}" />
